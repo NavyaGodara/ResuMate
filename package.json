@@ -1,0 +1,22 @@
+{
+  "name": "resumate",
+  "version": "1.0.0",
+  "description": "AI-powered resume review system using NLP",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mammoth": "^1.9.0",
+    "multer": "^2.5.0",
+    "natural": "^8.0.1",
+    "pdf-parse": "1.1.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

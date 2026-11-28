@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ResuMate | Resume Review System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icon">R</span>
+            ResuMate
+        </a>
+
+        <a href="#how-it-works" class="nav-link">
+            How it works
+        </a>
+    </header>
+
+    <!-- Main Section -->
+    <main>
+
+        <section class="hero">
+
+            <div class="eyebrow">
+                <span class="dot"></span>
+                SMART RESUME REVIEW
+            </div>
+
+            <h1>
+                Your resume,<br>
+                <span>improved.</span>
+            </h1>
+
+            <p class="intro">
+                Get a thoughtful review of your resume and discover
+                how well it aligns with your next opportunity.
+            </p>
+
+            <!-- Upload Form -->
+            <form id="analyzeForm" class="upload-card">
+
+                <label for="resumeFile" class="upload-box" id="dropZone">
+
+                    <div class="upload-icon">
+                        ↑
+                    </div>
+
+                    <h3 id="fileTitle">
+                        Upload your resume
+                    </h3>
+
+                    <p id="fileHint">
+                        Drag and drop or
+                        <span>browse files</span>
+                    </p>
+
+                    <small>PDF or DOCX · Maximum 5 MB</small>
+
+                </label>
+
+                <input
+                    type="file"
+                    id="resumeFile"
+                    name="resume"
+                    accept=".pdf,.docx"
+                    hidden
+                >
+
+                <!-- Job Description -->
+                <div class="job-section">
+
+                    <label for="jobDescription">
+                        Job description
+                        <span>Optional</span>
+                    </label>
+
+                    <textarea
+                        id="jobDescription"
+                        name="jobDescription"
+                        placeholder="Paste the job description here to check your resume match..."
+                    ></textarea>
+
+                </div>
+
+                <p id="errorMessage" class="error-message"></p>
+
+                <!-- Analyze Button -->
+                <button
+                    type="submit"
+                    class="analyze-btn"
+                    id="analyzeButton"
+                >
+                    <span>Analyze my resume</span>
+                    <span>↗</span>
+                </button>
+
+                <p class="privacy-note">
+                    Your resume is processed for analysis and not saved in this demo.
+                </p>
+
+            </form>
+
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" hidden>
+
+            <div class="results-heading">
+
+                <div>
+                    <div class="eyebrow">YOUR REVIEW</div>
+
+                    <h2>Here's your resume review.</h2>
+
+                    <p id="resultFileName"></p>
+                </div>
+
+                <button id="reviewAnother" class="text-btn">
+                    Review another
+                </button>
+
+            </div>
+
+            <!-- Scores -->
+            <div class="score-grid">
+
+                <div class="result-card">
+
+                    <p>Resume score</p>
+
+                    <h2>
+                        <span id="resumeScore">0</span>
+                        <small>/100</small>
+                    </h2>
+
+                    <div class="progress">
+                        <div id="resumeMeter"></div>
+                    </div>
+
+                    <small>Based on resume content and structure.</small>
+
+                </div>
+
+                <div class="result-card">
+
+                    <p>Job match</p>
+
+                    <h2>
+                        <span id="matchScore">—</span>
+                        <small id="matchSuffix">Not provided</small>
+                    </h2>
+
+                    <div class="progress">
+                        <div id="matchMeter"></div>
+                    </div>
+
+                    <small id="matchFoot">
+                        Add a job description to compare.
+                    </small>
+
+                </div>
+
+            </div>
+
+            <!-- Skills -->
+            <div class="detail-grid">
+
+                <div class="result-card">
+
+                    <h3>Skills identified</h3>
+
+                    <p>Skills detected in your resume.</p>
+
+                    <div id="skillsList" class="skills-list"></div>
+
+                    <p id="noSkills" hidden>
+                        No recognized skills found.
+                    </p>
+
+                </div>
+
+                <div class="result-card" id="missingCard" hidden>
+
+                    <h3>Skills to consider</h3>
+
+                    <p>Skills found in the job description.</p>
+
+                    <div id="missingSkillsList" class="skills-list"></div>
+
+                </div>
+
+            </div>
+
+            <!-- Suggestions -->
+            <div class="result-card suggestions-card">
+
+                <h3>Ways to improve</h3>
+
+                <ul id="suggestionsList"></ul>
+
+            </div>
+
+            <p id="analysisNote" class="disclaimer"></p>
+
+            <div class="review-footer">
+                <span id="wordCount"></span>
+
+                <button id="backToTop" class="text-btn">
+                    Back to top ↑
+                </button>
+            </div>
+
+        </section>
+
+        <!-- About -->
+        <section class="how-section" id="how-it-works">
+
+            <h2>
+                Useful feedback.<br>
+                <span>Without the guesswork.</span>
+            </h2>
+
+            <p>
+                ResuMate analyses your resume, identifies relevant skills
+                and provides practical recommendations to improve it.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+
+        <span class="logo">
+            <span class="logo-icon">R</span>
+            ResuMate
+        </span>
+
+        <p>Built to help you take the next step.</p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
